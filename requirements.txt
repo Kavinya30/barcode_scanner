@@ -1,0 +1,6 @@
+streamlit>=1.50
+streamlit-webrtc
+opencv-python-headless
+pyzbar
+numpy
+pandas
