@@ -1,69 +1,189 @@
-# Barcode Scanner
-QR and 1D barcode scanner built with Python, OpenCV, ZBar/Pyzbar and Streamlit.
+# 📷 Barcode & QR Code Scanner
 
-**Live demo:** add your link here
+A web-based **Barcode and QR Code Scanner** built using Python, OpenCV, Pyzbar, and Streamlit. Upload an image or use your webcam to detect and decode QR codes and barcodes, view the extracted information, and maintain a scan history.
 
-## Features
-Image upload, live camera, photo capture, bounding boxes, type detection, duplicate prevention, timestamped history, CSV download.
+\<p align="center">   \<a href="[https://barcodescanner-q3errl8maxavbxjenfezbg.streamlit.app/](https://barcodescanner-q3errl8maxavbxjenfezbg.streamlit.app/)">     🚀 \*\*Try the Live Application\*\*   \</a> \</p>
 
-## Setup in VS Code
-1. Install Python 3.12, Git and VS Code (with the Python extension). Open this folder.
-2. Install ZBar. Windows: included with pyzbar (if you see a DLL error, install the [Visual C++ 2013 Redistributable](https://www.microsoft.com/en-us/download/details.aspx?id=40784)). macOS: `brew install zbar`. Ubuntu: `sudo apt install libzbar0`.
-3. In the terminal:
+---
+
+## 🌐 Live Demo
+
+[**Launch Barcode & QR Code Scanner**](https://barcodescanner-q3errl8maxavbxjenfezbg.streamlit.app/)
+
+Try the deployed application directly in your browser.
+
+---
+
+## ✨ Features
+
+- **Image-Based Scanning:** Upload an image containing a QR code or barcode.
+- **QR Code Detection:** Detect and decode QR codes from images.
+- **Barcode Recognition:** Identify and decode supported 1D barcode formats.
+- **Real-Time Scanning:** Scan codes using a webcam.
+- **Visual Detection:** Highlight detected codes with bounding boxes.
+- **Decoded Information:** Display the extracted data and barcode format.
+- **Duplicate Prevention:** Avoid repeatedly recording the same scanned code.
+- **Scan History:** Maintain a record of scanned information.
+- **CSV Export:** Download scan records for future reference.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology                | Purpose                                 |
+| ------------------------- | --------------------------------------- |
+| Python                    | Core programming language               |
+| OpenCV                    | Image processing and webcam handling    |
+| Pyzbar                    | Barcode and QR code decoding            |
+| ZBar                      | Barcode scanning library used by Pyzbar |
+| Streamlit                 | Interactive web application interface   |
+| Pandas                    | Data handling and CSV operations        |
+| Git                       | Version control                         |
+| GitHub                    | Source code management                  |
+| Streamlit Community Cloud | Application deployment                  |
+
+---
+
+## ⚙️ How It Works
+
+The application follows a simple scanning workflow:
+
+1. **Input:** Upload an image or access the webcam.
+2. **Image Processing:** OpenCV processes the input.
+3. **Detection:** Pyzbar uses the ZBar library to detect supported QR codes and barcodes.
+4. **Decoding:** The encoded information is extracted.
+5. **Visualization:** Detected codes are highlighted using bounding boxes.
+6. **Results:** The decoded content and barcode type are displayed.
+7. **Storage:** Scan details are maintained in the scan history.
+8. **Export:** Users can download scan records as a CSV file.
+
+---
+
+## 🚀 Getting Started
+
+Follow these instructions to run the project locally.
+
+### 1. Clone the Repository
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows PowerShell
-source .venv/bin/activate       # macOS/Linux
-pip install -r requirements-local.txt
-streamlit run app.py            # web app
-python webcam.py                # desktop scanner, saves scans.csv
+git clone https://github.com/YOUR_USERNAME/barcode_scanner.git
 ```
-If PowerShell blocks activation: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-## How it works
-| Function | Purpose |
-|---|---|
-| `cv2.imdecode` | Turns uploaded bytes into a pixel array (BGR order) |
-| `cv2.cvtColor` | Converts to grayscale, since decoding uses light/dark contrast |
-| `pyzbar.decode` | Finds codes; returns type, data, rectangle and corner points |
-| `cv2.line`, `rectangle`, `putText` | Draw boxes and labels |
-| `cv2.VideoCapture`, `read` | Read desktop webcam frames |
-| `webrtc_streamer` | Sends the visitor's browser camera to Python (`VideoCapture` would open the server's camera) |
-| `Deduper` | Ignores a code until it has been out of view for 3 seconds |
+### 2. Navigate to the Project Directory
 
-Files: `scanner.py` (core), `webcam.py` (desktop), `app.py` (web), `make_samples.py` (test images).
-
-## Git and GitHub
-Create an empty public repository on GitHub, then:
 ```bash
-git init
-git add .
-git commit -m "Add barcode and QR scanner"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/barcode-scanner.git
-git push -u origin main
+cd barcode_scanner
 ```
 
-## Deploy
-On [share.streamlit.io](https://share.streamlit.io): sign in with GitHub, create an app, pick this repo, branch `main`, file `app.py`, Python 3.12 under Advanced settings. `requirements.txt` installs Python packages; `packages.txt` installs ZBar.
+### 3. Create a Virtual Environment
 
-Live video can fail on some networks because STUN alone cannot get through every firewall. A TURN server fixes this (see the streamlit-webrtc README); keep its credentials in Streamlit secrets.
+```bash
+python -m venv venv
+```
 
-## Test checklist
-- [ ] Each image in `samples/` decodes
-- [ ] A printed product barcode scans by webcam
-- [ ] Holding a code still saves it once
-- [ ] CSV downloads and opens
-- [ ] Live link works on a phone
+Activate it:
 
-## Troubleshooting
-- `Unable to find zbar shared library`: see setup step 2.
-- `cv2.imshow` not implemented: uninstall `opencv-python-headless`, then reinstall `opencv-python`.
-- Blurry barcode: fill more of the frame, add light, avoid glare.
+**Windows:**
 
-## Screenshots
-Save yours in `screenshots/` and add: `![Home](screenshots/home.png)`
+```bash
+venv\Scripts\activate
+```
 
-## Privacy
-Web history lasts only for your browser session. Don't open unknown links from scanned codes.
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Depending on your operating system, the ZBar system library may also need to be installed for Pyzbar.
+
+### 5. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open locally in your browser.
+
+---
+
+## 📁 Project Structure
+
+```text
+barcode_scanner/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+└── [Other project modules and assets]
+```
+
+*The structure above is a reference; update it to match the actual files in your repository.*
+
+---
+
+## ☁️ Deployment
+
+This application is deployed using **Streamlit Community Cloud**.
+
+Deployment workflow:
+
+1. Push the project source code to GitHub.
+2. Open Streamlit Community Cloud.
+3. Connect your GitHub account.
+4. Select the `barcode_scanner` repository.
+5. Select the application entry point (`app.py`).
+6. Configure the required dependencies.
+7. Deploy the application.
+
+**Live Application:**
+[https://barcodescanner-q3errl8maxavbxjenfezbg.streamlit.app/](https://barcodescanner-q3errl8maxavbxjenfezbg.streamlit.app/)
+
+---
+
+## 🎯 Learning Outcomes
+
+Through this project, I explored:
+
+- Image processing fundamentals using OpenCV.
+- QR code and barcode detection and decoding.
+- Real-time webcam processing.
+- Integrating Python libraries into a web application.
+- Building interactive interfaces with Streamlit.
+- Managing project dependencies and virtual environments.
+- Version control using Git and GitHub.
+- Deploying Python applications using Streamlit Community Cloud.
+
+---
+
+## 🔮 Future Improvements
+
+- Support for additional barcode formats.
+- Database integration for persistent scan history.
+- Export scan reports in additional formats.
+- Improved scanning performance and error handling.
+- Mobile-friendly user interface.
+
+---
+
+## 👩‍💻 Author
+
+**KAVINYA RAJKUMAR**
+
+BE Computer Science and Engineering Student | Python | Computer Vision
+
+- GitHub: [https://github.com/YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+
+---
+
+## 📄 License
+
+This project is open-source and available under the MIT License. See the `LICENSE` file for details.
